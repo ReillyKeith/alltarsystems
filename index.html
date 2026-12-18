@@ -2,498 +2,282 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CARNAGE | Isometric Crash for Cash Arcade Driving | Alltar Systems</title>
-  <meta name="description" content="Isometric crash for cash driving. Smash fast, trigger slow-mo Crash Mode, steer your burning wreck into city landmarks, and get the itemised invoice. Free demo available.">
-  
-  <!-- Open Graph / Social Meta -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CARNAGE: crash for cash, free demo in your browser | Alltar Systems</title>
+  <meta name="description" content="An isometric crash-for-cash arcade game. Drive fast, crash big, steer the burning wreck into something expensive and get the itemised invoice. Play the free demo in your browser.">
+  <meta name="theme-color" content="#0e1322">
+
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alltarsystems.com/">
-  <meta property="og:title" content="CARNAGE | Isometric Crash for Cash Driving">
-  <meta property="og:description" content="Drive fast, crash big, steer your burning chassis into Mutual Assurance HQ, and get the invoice. Play the free demo on Steam and itch.io.">
-  <meta property="og:image" content="assets/screenshots/steam_shot_01_downtown_smash.png">
-  
-  <!-- Favicon & App Icons -->
+  <meta property="og:title" content="CARNAGE: crash for cash">
+  <meta property="og:description" content="Drive fast, crash big, steer the burning wreck into something expensive and get the itemised invoice. Free demo, plays in your browser.">
+  <meta property="og:image" content="https://alltarsystems.com/assets/media/shot-explosion.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
-  
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/fonts/Kenyan%20Coffee%20Rg%20It.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Ambient Particle Canvas -->
-  <canvas id="ambient-canvas"></canvas>
-
-  <!-- Navigation Bar -->
-  <header class="site-header">
-    <div class="nav-container">
-      <a href="#" class="brand-logo">
-        <span class="logo-studio">ALLTAR</span><span class="logo-systems">SYSTEMS</span>
-      </a>
-
-      <nav class="nav-links">
-        <a href="#trailer">Trailer</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#districts">6 Maps</a>
-        <a href="#garage">The Fleet</a>
-        <a href="#demo">Playable Demo</a>
-        <a href="about.html">About</a>
-        <a href="presskit.html" class="nav-press">Press Kit</a>
-      </nav>
-
-      <div class="nav-cta">
-        <a href="https://store.steampowered.com/app/5117390/CARNAGE/" target="_blank" rel="noopener" class="btn btn-steam-small">
-          <svg class="steam-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-            <path d="M12 2a10 10 0 0 0-10 10c0 4.7 3.2 8.6 7.6 9.7l2.8-4.1c-.2-.5-.3-1-.3-1.6 0-.3 0-.6.1-.9L8 12.8A3.6 3.6 0 0 1 8 12a3.8 3.8 0 0 1 3.8-3.8c2.1 0 3.8 1.7 3.8 3.8 0 .5-.1 1-.3 1.5l3.9 2.7c.3-.1.6-.2 1-.2 1.9 0 3.5 1.6 3.5 3.5 0 1.9-1.6 3.5-3.5 3.5a3.5 3.5 0 0 1-3.5-3.5v-.3L10.7 17a4.9 4.9 0 0 1-2.9 1 5 5 0 0 1-5-5 5 5 0 0 1 5-5c2.6 0 4.8 2 5 4.6l3.5-2.4c.1-.4.2-.7.4-1.1a5.9 5.9 0 0 1 5.8-4.1 6 6 0 0 1 6 6c0 3.2-2.5 5.8-5.6 6l-2.4 3.5A10 10 0 0 0 12 2z"/>
-          </svg>
-          Wishlist on Steam
-        </a>
-      </div>
-    </div>
+  <header class="bar">
+    <a class="wordmark" href="./" aria-label="Alltar Systems home">Alltar <span>Systems</span></a>
+    <nav class="bar-links" aria-label="Sections">
+      <a href="#demo">Demo</a>
+      <a href="#maps">Maps</a>
+      <a href="#cars">Cars</a>
+      <a href="#trailer">Trailer</a>
+      <a href="about.html">About</a>
+      <a href="presskit.html">Press kit</a>
+    </nav>
+    <a class="btn btn-sodium btn-sm" href="carnage/">Play the demo</a>
   </header>
 
-  <!-- Hero Section -->
-  <main>
-    <section class="hero-section" id="hero">
-      <div class="hero-content">
-        <div class="badge-tag">BURNOUT CRASH MODE × 90s RETRO ISOMETRIC ARCADE</div>
-        <h1 class="hero-title">
-          <span class="title-carnage">CARNAGE</span>
-        </h1>
-        <p class="hero-tagline">ONE CAR INSURANCE APOCALYPSE</p>
-        <p class="hero-subtitle">
-          Floor the throttle, smash into traffic, trigger slow-mo <strong>Crash Mode</strong>, and steer your burning wreck into expensive real estate. 
-          <span class="highlight-punch">The joke is always the repair bill.</span>
-        </p>
-
-        <div class="hero-actions">
-          <a href="https://store.steampowered.com/app/5117390/CARNAGE/" target="_blank" rel="noopener" class="btn btn-steam-large">
-            <svg class="steam-icon-large" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-              <path d="M12 2a10 10 0 0 0-10 10c0 4.7 3.2 8.6 7.6 9.7l2.8-4.1c-.2-.5-.3-1-.3-1.6 0-.3 0-.6.1-.9L8 12.8A3.6 3.6 0 0 1 8 12a3.8 3.8 0 0 1 3.8-3.8c2.1 0 3.8 1.7 3.8 3.8 0 .5-.1 1-.3 1.5l3.9 2.7c.3-.1.6-.2 1-.2 1.9 0 3.5 1.6 3.5 3.5 0 1.9-1.6 3.5-3.5 3.5a3.5 3.5 0 0 1-3.5-3.5v-.3L10.7 17a4.9 4.9 0 0 1-2.9 1 5 5 0 0 1-5-5 5 5 0 0 1 5-5c2.6 0 4.8 2 5 4.6l3.5-2.4c.1-.4.2-.7.4-1.1a5.9 5.9 0 0 1 5.8-4.1 6 6 0 0 1 6 6c0 3.2-2.5 5.8-5.6 6l-2.4 3.5A10 10 0 0 0 12 2z"/>
-            </svg>
-            <span>WISHLIST ON STEAM</span>
+  <main id="main">
+    <!-- HERO: the game itself, full bleed -->
+    <section class="hero" aria-labelledby="hero-title">
+      <video class="hero-reel" autoplay muted loop playsinline preload="auto" poster="assets/media/reel-downtown.jpg" aria-hidden="true">
+        <source src="assets/media/reel-downtown.mp4" type="video/mp4">
+      </video>
+      <div class="hero-shade"></div>
+      <div class="hero-copy wrap">
+        <h1 id="hero-title" class="logo">Carnage</h1>
+        <p class="hero-pitch">Drive fast, crash big, steer the burning wreck into the most expensive thing in town, and get the itemised invoice.</p>
+        <div class="actions">
+          <a class="btn btn-sodium btn-lg" href="carnage/">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>
+            Play the free demo
           </a>
-          <a href="#trailer" class="btn btn-trailer">
-            <svg class="play-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-              <polygon points="5 3 19 12 5 21 5 3"/>
-            </svg>
-            <span>WATCH TRAILER</span>
-          </a>
-          <a href="#demo" class="btn btn-secondary" style="border-color: var(--accent-gold); color: var(--accent-gold);">
-            🎮 Play Free Demo
-          </a>
+          <a class="btn btn-ghost btn-lg" href="https://store.steampowered.com/app/5117390/CARNAGE/" target="_blank" rel="noopener">Wishlist on Steam</a>
         </div>
-
-        <div class="hero-platforms">
-          <span>TARGET PLATFORMS:</span>
-          <span class="platform-chip">Windows PC</span>
-          <span class="platform-chip">Steam Deck Verified</span>
-          <span class="platform-chip">macOS</span>
-          <span class="platform-chip">itch.io</span>
-        </div>
-      </div>
-
-      <!-- Hero Media & Hologram Stack -->
-      <div class="hero-media-wrap">
-        <div class="hero-gif-card">
-          <div class="hero-gif-badge">🔥 LIVE GAMEPLAY • 60 FPS ARCADE</div>
-          <img src="assets/gifs/downtown_breaking_glass.gif" alt="Downtown Mutual Assurance Smash" class="hero-gif-img">
-          <a href="#trailer" class="hero-play-overlay" aria-label="Watch Full Trailer">
-            <div class="hero-play-btn-circle">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-                <polygon points="6 4 20 12 6 20 6 4"/>
-              </svg>
-            </div>
-            <span class="hero-play-label">WATCH TRAILER (1:20)</span>
-          </a>
-        </div>
-
-        <!-- Receipt Hologram Widget -->
-        <div class="receipt-card">
-          <div class="receipt-header">
-            <div class="receipt-brand">MUTUAL ASSURANCE CORP</div>
-            <div class="receipt-sub">CLAIMS ADJUSTMENT INVOICE #8942-X</div>
-          </div>
-          <div class="receipt-body">
-            <div class="receipt-line"><span>Fire Hydrant × 6</span><span>$600</span></div>
-            <div class="receipt-line"><span>Police Cruiser Interceptor</span><span>$85,000</span></div>
-            <div class="receipt-line"><span>Armored Bullion Van</span><span>$150,000</span></div>
-            <div class="receipt-line"><span>Art Gallery Billboard</span><span>$45,000</span></div>
-            <div class="receipt-line highlight"><span>Mutual Assurance HQ Atrium</span><span>$2,500,000</span></div>
-            <div class="receipt-divider"></div>
-            <div class="receipt-line total"><span>TOTAL CLAIMED:</span><span>$2,780,600</span></div>
-          </div>
-          <div class="receipt-stamp">CLAIM DENIED</div>
-        </div>
+        <p class="hero-note">Plays in your browser on phone or desktop. No download, no sign-up. Keyboard, mouse, touch or controller.</p>
       </div>
     </section>
 
-    <!-- Official Gameplay Trailer Section -->
-    <section class="section trailer-section" id="trailer">
-      <div class="container">
-        <div class="section-badge">OFFICIAL GAMEPLAY TRAILER</div>
-        <h2 class="section-title">WATCH THE CARNAGE IN ACTION</h2>
-        <p class="section-subtitle">Floor the throttle, trigger slow-mo Crash Mode, and steer your burning wreck into Mutual Assurance HQ.</p>
-
-        <div class="trailer-container">
-          <div class="trailer-frame">
-            <div class="trailer-top-bar">
-              <div class="trailer-rec-indicator">
-                <span class="rec-dot"></span>
-                <span class="rec-text">REC • 60 FPS 1080P ARCADE CAPTURE</span>
-              </div>
-              <div class="trailer-duration">01:20</div>
-            </div>
-            <video id="main-trailer" class="trailer-video" controls preload="metadata" poster="assets/trailer_poster.jpg" playsinline>
-              <source src="assets/videos/carnage_trailer.mp4" type="video/mp4">
-              Your browser does not support the video tag.
-            </video>
-          </div>
-
-          <div class="trailer-footer-bar">
-            <div class="trailer-feature-pills">
-              <span class="trailer-pill">💥 Dynamic Destruction</span>
-              <span class="trailer-pill">⏱ Slow-Mo Aftertouch</span>
-              <span class="trailer-pill">🧾 Itemised Claims</span>
-              <span class="trailer-pill">🏙 6 Districts</span>
-            </div>
-            <div class="trailer-cta">
-              <a href="https://store.steampowered.com/app/5117390/CARNAGE/" target="_blank" rel="noopener" class="btn btn-steam-small">
-                Wishlist on Steam
-              </a>
-            </div>
-          </div>
-        </div>
+    <!-- A ROUND: a real sequence, so it is numbered -->
+    <section class="section" id="round" aria-labelledby="round-title">
+      <div class="wrap">
+        <h2 id="round-title" class="h2">Two minutes, one car, no insurance</h2>
+        <p class="lede">Every round runs the same way, and the joke is always the price tag.</p>
+        <ol class="steps">
+          <li class="step">
+            <img src="assets/media/shot-downtown.jpg" alt="An isometric night city block with traffic, seen from above" loading="lazy" width="1600" height="900">
+            <h3><span class="step-n">1</span> Drive</h3>
+            <p>Two minutes on the clock. Take the jobs the city hands you, ram the traffic, and bank everything you break.</p>
+          </li>
+          <li class="step">
+            <img src="assets/media/shot-wreck-time.jpg" alt="Wreck Time: the screen turns gold as the wrecked car slides into buildings, with damage figures flying off" loading="lazy" width="1600" height="900">
+            <h3><span class="step-n">2</span> Crash</h3>
+            <p>Hit something hard and time slows to Wreck Time. You keep steering the burning wreck, so aim it at the dearest building on the street.</p>
+          </li>
+          <li class="step">
+            <img src="assets/media/shot-claim-denied.jpg" alt="The damage report: an itemised invoice of everything destroyed, stamped claim denied" loading="lazy" width="1600" height="900">
+            <h3><span class="step-n">3</span> Get the bill</h3>
+            <p>The insurer itemises every lamp post and taxi, then denies the claim. The total buys the next car and its upgrades.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- 3-Step Game Loop Section -->
-    <section class="section" id="how-it-works">
-      <div class="container">
-        <div class="section-badge">THE GAME LOOP</div>
-        <h2 class="section-title">HOW THE CARNAGE WORKS</h2>
-        <p class="section-subtitle">A fast, arcade loop built around physics destruction.</p>
-
-        <div class="loop-grid">
-          <div class="loop-card">
-            <div class="step-num">01</div>
-            <h3>SPEED AND IMPACT</h3>
-            <p>Floor the throttle into traffic, dodge obstacles, and hit oncoming lanes at top speed to start the wreck.</p>
-          </div>
-
-          <div class="loop-card">
-            <div class="step-num">02</div>
-            <h3>SLOW-MO CRASH MODE</h3>
-            <p>Time slows down on impact. Use direct aftertouch steering to slide your burning car into tankers, cop cars, and buildings.</p>
-          </div>
-
-          <div class="loop-card">
-            <div class="step-num">03</div>
-            <h3>BILL THE INSURER</h3>
-            <p>Watch your repair bill climb in real time. Payouts fund your garage with heavier, faster, and sillier vehicles.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Playable Demo Announcement Section -->
-    <section class="section demo-section" id="demo" style="background: linear-gradient(180deg, rgba(255, 184, 0, 0.05) 0%, rgba(10, 10, 15, 0.95) 100%); border-top: 1px solid rgba(255, 184, 0, 0.2); border-bottom: 1px solid rgba(255, 184, 0, 0.2);">
-      <div class="container">
-        <div class="section-badge" style="background: rgba(255, 184, 0, 0.2); color: var(--accent-gold);">FREE PLAYABLE DEMO</div>
-        <h2 class="section-title">GET BEHIND THE WHEEL</h2>
-        <p class="section-subtitle">Try the destruction physics right now with our free standalone demo.</p>
-
-        <div class="garage-feature-card" style="border: 2px solid rgba(255, 184, 0, 0.35); box-shadow: 0 0 40px rgba(255, 184, 0, 0.15);">
-          <div class="garage-feature-media">
-            <img src="assets/gifs/downtown_breaking_glass.gif" alt="CARNAGE Playable Demo Downtown" class="garage-feature-img">
-            <div class="garage-media-tag" style="background: #e63946; color: #fff;">🎮 DEMO: DOWNTOWN + THE BEATER</div>
-          </div>
-          <div class="garage-feature-details">
-            <div class="garage-badge">DEMO DETAILS</div>
-            <h3>MAP 01: DOWNTOWN & THE BEATER</h3>
-            <p>
-              The CARNAGE demo gives you unlimited runs on the downtown city map:
-            </p>
-            
-            <ul class="fleet-highlights">
-              <li><strong>The Car:</strong> <em>The Beater</em> (baseline red sedan, paid off, nothing to lose, equipped with rear backfire boost).</li>
-              <li><strong>The Map:</strong> <em>Downtown</em> (commuter gridlock, pedestrian plazas, police cruiser dispatches, and the $2.5M Mutual Assurance HQ atrium).</li>
-              <li><strong>Leaderboard:</strong> Rack up damages, nail your aftertouch angles, and see how big an invoice you can print.</li>
-            </ul>
-
-            <div style="display: flex; gap: 16px; margin-top: 24px; flex-wrap: wrap;">
-              <a href="https://store.steampowered.com/app/5117390/CARNAGE/" target="_blank" rel="noopener" class="btn btn-steam-small">
-                Play Demo on Steam
-              </a>
-              <a href="https://alltarsystems.itch.io/carnage-playable-demo" target="_blank" rel="noopener" class="btn btn-secondary" style="border-color: #fa5c5c; color: #fff;">
-                👾 Download on itch.io (exe / dmg)
-              </a>
-            </div>
-
-            <div class="itch-embed-wrap" style="margin-top: 20px;">
-              <iframe frameborder="0" src="https://itch.io/embed/4958405" width="552" height="167" style="max-width: 100%; border-radius: 8px;"><a href="https://alltarsystems.itch.io/carnage-playable-demo">CARNAGE (Playable Demo) by CARNAGE</a></iframe>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Gameplay Pillars Section -->
-    <section class="section pillars-section" id="pillars">
-      <div class="container">
-        <div class="section-badge">CORE GAMEPLAY</div>
-        <h2 class="section-title">BUILT FOR MAXIMUM DAMAGE</h2>
-        <p class="section-subtitle">An arcade physics sandbox where every crash creates slow motion pileups and big insurance claims.</p>
-
-        <div class="pillars-grid">
-          <div class="pillar-card">
-            <div class="pillar-media">
-              <img src="assets/gifs/downtown_wreck_mode.gif" alt="Crash Mode Aftertouch Steering" class="pillar-gif">
-            </div>
-            <h3>THE CRASH IS THE FINALE</h3>
-            <p>Hit something fast to trigger slow-mo <strong>Crash Mode</strong>. Steer your wreck across lanes to cause chain reactions.</p>
-          </div>
-
-          <div class="pillar-card">
-            <div class="pillar-media">
-              <img src="assets/gifs/countryside_wreck_inferno.gif" alt="Barn Inferno Silo Explosion" class="pillar-gif">
-            </div>
-            <h3>EVERY OBJECT HAS A PRICE</h3>
-            <p>From $100 street signs and $85k police cruisers to the $2.8M Barn Silo, every broken prop adds a line to your invoice.</p>
-          </div>
-
-          <div class="pillar-card">
-            <div class="pillar-media">
-              <img src="assets/gifs/coastal_wreck_pileup.gif" alt="Coastal Multi-Car Pileup" class="pillar-gif">
-            </div>
-            <h3>EMERGENCY RESPONSE</h3>
-            <p>More damage brings in police squad cars, roadblocks, and ambulances that can also be wrecked for extra points.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Garage Showcase -->
-    <section class="section garage-section" id="garage">
-      <div class="container">
-        <div class="section-badge">THE FLEET</div>
-        <h2 class="section-title">20+ VEHICLES • 5 TIERS OF UPGRADES</h2>
-        <p class="section-subtitle">Every dollar billed expands your garage. Unlock everything from rusty sedans to commercial vans, hearses, and limos.</p>
-
-        <div class="garage-feature-card">
-          <div class="garage-feature-media">
-            <img src="assets/screenshots/steam_shot_04_garage_showroom.png" alt="CARNAGE Garage Showroom Turntable" class="garage-feature-img">
-            <div class="garage-media-tag">🚗 IN-GAME SHOWROOM</div>
-          </div>
-          <div class="garage-feature-details">
-            <div class="garage-badge">GARAGE LADDER</div>
-            <h3>THE GARAGE IS YOUR PROGRESSION</h3>
-            <p>Every vehicle has distinct mass, top speed, crash armor, and special perks:</p>
-            
-            <ul class="fleet-highlights">
-              <li><strong>Starter Tier:</strong> <em>The Beater</em> and <em>No Claims Bonus</em> (agile starter cars with cheap repairs).</li>
-              <li><strong>Commercial Tier:</strong> <em>Fare Dodger Taxi</em> and <em>Ice Scream Van</em> (fare meters and music chime perks).</li>
-              <li><strong>Heavyweight Tier:</strong> <em>The Overtaker Hearse</em> and <em>The Excess Pickup</em> (heavy battering rams that smash through roadblocks).</li>
-              <li><strong>Executive Tier:</strong> <em>Golden Parachute Limo</em> and <em>The Litigator</em> (aerodynamic ramps and +60% legal settlement payouts).</li>
-            </ul>
-
-            <div class="garage-cta-row">
-              <a href="https://store.steampowered.com/app/5117390/CARNAGE/" target="_blank" rel="noopener" class="btn btn-steam-small">
-                Unlock Full Fleet on Steam
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Disaster Areas (6 Maps) Section -->
-    <section class="section districts-section" id="districts">
-      <div class="container">
-        <div class="section-badge">DISASTER AREAS</div>
-        <h2 class="section-title">6 DESTRUCTION MAPS</h2>
-        <p class="section-subtitle">Master distinct road layouts, surfaces, and high-value target landmarks.</p>
-
-        <div class="districts-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
-          <!-- District 01 -->
-          <div class="district-card">
-            <div class="district-img-wrap">
-              <img src="assets/gifs/downtown_breaking_glass.gif" alt="Downtown Mutual Assurance District" class="district-img">
-            </div>
-            <div class="district-content">
-              <div class="district-header">MAP 01 • THE METROPOLIS</div>
-              <h3>DOWNTOWN</h3>
-              <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 6px;">GLASS • GREED • GRIDLOCK</p>
-              <p>Multi-lane commuter avenues, pedestrian crosswalks, bank trucks, and the glass atrium of <strong>Mutual Assurance HQ</strong> ($2,500,000 Jackpot).</p>
-            </div>
-          </div>
-
-          <!-- District 02 -->
-          <div class="district-card">
-            <div class="district-img-wrap">
-              <img src="assets/gifs/coastal_town_drive.gif" alt="The Coast Promenade District" class="district-img">
-            </div>
-            <div class="district-content">
-              <div class="district-header">MAP 02 • THE SEASIDE</div>
-              <h3>THE COAST</h3>
-              <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 6px;">SUN • SAND • SETTLEMENTS</p>
-              <p>Promenade boardwalks, beach trailers, pier jump ramps, and the superyacht <strong>Tax Haven</strong> ($2,200,000 Jackpot).</p>
-            </div>
-          </div>
-
-          <!-- District 03 -->
-          <div class="district-card">
-            <div class="district-img-wrap">
-              <img src="assets/gifs/countryside_farm_drive.gif" alt="The Countryside Farm District" class="district-img">
-            </div>
-            <div class="district-content">
-              <div class="district-header">MAP 03 • THE FARMLAND</div>
-              <h3>THE COUNTRYSIDE</h3>
-              <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 6px;">WHEAT • WOOL • WRECKAGE</p>
-              <p>Dirt crossroads, livestock, combines, hay bales, and the explosive <strong>Barn Inferno & Grain Silo</strong> ($2,800,000 Jackpot).</p>
-            </div>
-          </div>
-
-          <!-- District 04 -->
-          <div class="district-card">
-            <div class="district-img-wrap">
-              <img src="assets/gifs/safari.gif" alt="Drive-Thru Safari Park" class="district-img">
-            </div>
-            <div class="district-content">
-              <div class="district-header">MAP 04 • THE WILDLIFE PARK</div>
-              <h3>DRIVE-THRU</h3>
-              <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 6px;">FANGS • FEES • FAUNA</p>
-              <p>Winding safari trails, animal paddocks, gift shops, and tour bus traffic pileups.</p>
-            </div>
-          </div>
-
-          <!-- District 05 -->
-          <div class="district-card">
-            <div class="district-img-wrap">
-              <img src="assets/gifs/frozen_lake_drift.gif" alt="Frozen Lake Winter Drift Arena" class="district-img">
-            </div>
-            <div class="district-content">
-              <div class="district-header">MAP 05 • THE ICE DRIFT ARENA</div>
-              <h3>FROZEN LAKE</h3>
-              <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 6px;">ICE • INERTIA • INDEMNITY</p>
-              <p>Low-friction ice drifts, snowbanks, fishing shacks, snowmobiles, and sliding across cracking lake ice.</p>
-            </div>
-          </div>
-
-          <!-- District 06 -->
-          <div class="district-card">
-            <div class="district-img-wrap">
-              <img src="assets/gifs/snagging_list_demolition.gif" alt="Snagging List Construction Site" class="district-img">
-            </div>
-            <div class="district-content">
-              <div class="district-header">MAP 06 • THE CONSTRUCTION SITE</div>
-              <h3>SNAGGING LIST</h3>
-              <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 6px;">MUD • MONEY • MISSING WALLS</p>
-              <p>Mud pits, scaffolding, cement mixers, dirt ramps, and unfinished buildings ready to be knocked down.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="section faq-section" id="faq">
-      <div class="container">
-        <div class="section-badge">DETAILS</div>
-        <h2 class="section-title">FREQUENTLY ASKED QUESTIONS</h2>
-
-        <div class="faq-accordion">
-          <div class="faq-item">
-            <button class="faq-question">When will CARNAGE release on Steam?</button>
-            <div class="faq-answer">
-              <p>CARNAGE is launching on Steam in 2026. Wishlist the game on Steam to get notified on launch day and receive the early discount.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">What is in the free demo?</button>
-            <div class="faq-answer">
-              <p>The free demo includes <strong>MAP 01: DOWNTOWN</strong> and <strong>THE BEATER</strong>. It is available on Steam and as a standalone download (Windows exe and macOS dmg) on itch.io.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">How many maps and cars are in the game?</button>
-            <div class="faq-answer">
-              <p>The game has <strong>6 maps</strong> (Downtown, The Coast, The Countryside, Drive-Thru Safari, Frozen Lake, and Snagging List Construction Site) and over <strong>20 unlockable cars</strong>.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">Does it support controllers and Steam Deck?</button>
-            <div class="faq-answer">
-              <p>Yes. CARNAGE supports Xbox and PlayStation controllers with analog steering and vibration, and is built to run smoothly on Steam Deck.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">Who is making CARNAGE?</button>
-            <div class="faq-answer">
-              <p>CARNAGE is created by Keith at <strong>Alltar Systems</strong>, an independent developer making arcade games inspired by the late 90s and early 2000s era. Read more on the <a href="about.html" style="color: var(--accent-gold);">About page</a>.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Wishlist Banner CTA -->
-    <section class="section cta-banner">
-      <div class="container">
-        <div class="cta-box">
-          <h2>READY TO WRECK?</h2>
-          <p>Add CARNAGE to your Steam Wishlist or grab the free demo to start crashing.</p>
-          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-            <a href="https://store.steampowered.com/app/5117390/CARNAGE/" target="_blank" rel="noopener" class="btn btn-steam-large">
-              <svg class="steam-icon-large" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                <path d="M12 2a10 10 0 0 0-10 10c0 4.7 3.2 8.6 7.6 9.7l2.8-4.1c-.2-.5-.3-1-.3-1.6 0-.3 0-.6.1-.9L8 12.8A3.6 3.6 0 0 1 8 12a3.8 3.8 0 0 1 3.8-3.8c2.1 0 3.8 1.7 3.8 3.8 0 .5-.1 1-.3 1.5l3.9 2.7c.3-.1.6-.2 1-.2 1.9 0 3.5 1.6 3.5 3.5 0 1.9-1.6 3.5-3.5 3.5a3.5 3.5 0 0 1-3.5-3.5v-.3L10.7 17a4.9 4.9 0 0 1-2.9 1 5 5 0 0 1-5-5 5 5 0 0 1 5-5c2.6 0 4.8 2 5 4.6l3.5-2.4c.1-.4.2-.7.4-1.1a5.9 5.9 0 0 1 5.8-4.1 6 6 0 0 1 6 6c0 3.2-2.5 5.8-5.6 6l-2.4 3.5A10 10 0 0 0 12 2z"/>
-              </svg>
-              <span>WISHLIST ON STEAM</span>
-            </a>
-            <a href="https://alltarsystems.itch.io/carnage-playable-demo" target="_blank" rel="noopener" class="btn btn-secondary" style="border-color: #fa5c5c; color: #fff;">
-              👾 itch.io Demo (exe / dmg)
+    <!-- THE DEMO: the page's one loud thing, an itemised claim -->
+    <section class="section section-demo" id="demo" aria-labelledby="demo-title">
+      <div class="wrap demo-grid">
+        <div class="demo-pitch">
+          <h2 id="demo-title" class="h2">The free demo</h2>
+          <p class="lede">Two whole cities and two cars, free, right now. The rest of the game is on the shelf where you can see it.</p>
+          <div class="actions">
+            <a class="btn btn-sodium btn-lg" href="carnage/">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>
+              Play the demo in your browser
             </a>
           </div>
+          <p class="small">Prefer a download? The Windows demo is on <a href="https://alltarsystems.itch.io/carnage-playable-demo" target="_blank" rel="noopener">itch.io</a>. Demo saves are kept separate from the full game.</p>
+        </div>
+        <figure class="demo-shot">
+          <img src="assets/media/shot-map-picker.jpg" alt="The map picker: Downtown and The Coast open, The Countryside postcard stamped void" loading="lazy" width="1600" height="900">
+          <figcaption>Locked maps play their postcard, so you know what is waiting.</figcaption>
+        </figure>
+
+        <article class="invoice" aria-label="What the demo includes">
+          <header class="invoice-head">
+            <p class="invoice-from">Mutual Assurance Corp.</p>
+            <p class="invoice-title">Claim schedule: free demo</p>
+          </header>
+          <table class="invoice-lines">
+            <caption class="sr">What is included in the free demo</caption>
+            <tbody>
+              <tr><th scope="row">Downtown <small>Glass, greed, gridlock</small></th><td>Playable</td></tr>
+              <tr><th scope="row">The Coast <small>Sun, sand, settlements</small></th><td>Playable</td></tr>
+              <tr><th scope="row">The Beater <small>Paid off, nothing to lose</small></th><td>Yours</td></tr>
+              <tr><th scope="row">No Claims Bonus <small>Earn it, buy it</small></th><td>$2,500,000</td></tr>
+              <tr><th scope="row">Workshop upgrades <small>Armour, nitro, thrusters, glovebox toys</small></th><td>Unlimited</td></tr>
+              <tr><th scope="row">Classic mode <small>Every job on both maps</small></th><td>Playable</td></tr>
+              <tr class="muted"><th scope="row">5 more maps, 21 more cars <small>Endless, Zombies and Derby modes</small></th><td>Full game</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Total due</th><td>$0.00</td></tr>
+            </tfoot>
+          </table>
+          <p class="invoice-note">Adjuster's note: no payout will be made. Enjoy the demo.</p>
+          <p class="stamp" aria-hidden="true">Free demo</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MAPS -->
+    <section class="section" id="maps" aria-labelledby="maps-title">
+      <div class="wrap">
+        <h2 id="maps-title" class="h2">Seven places to write off</h2>
+        <p class="lede">Each map has its own traffic, its own jobs, and one building worth more than everything else on it.</p>
+        <ul class="maps">
+          <li class="map map-demo">
+            <video muted loop playsinline preload="none" poster="assets/media/map-downtown.jpg" data-src="assets/media/map-downtown.mp4" aria-label="Downtown gameplay"></video>
+            <div class="map-text"><h3>Downtown</h3><p>Rush-hour gridlock, glass towers and the atrium of Mutual Assurance HQ.</p><span class="tag tag-demo">In the demo</span></div>
+          </li>
+          <li class="map map-demo">
+            <video muted loop playsinline preload="none" poster="assets/media/map-coast.jpg" data-src="assets/media/map-coast.mp4" aria-label="The Coast gameplay"></video>
+            <div class="map-text"><h3>The Coast</h3><p>A seaside promenade, a pier, a fairground and a superyacht called Tax Haven.</p><span class="tag tag-demo">In the demo</span></div>
+          </li>
+          <li class="map">
+            <video muted loop playsinline preload="none" poster="assets/media/map-countryside.jpg" data-src="assets/media/map-countryside.mp4" aria-label="The Countryside gameplay"></video>
+            <div class="map-text"><h3>The Countryside</h3><p>Dirt crossroads, wheat fields, livestock and a barn full of something flammable.</p><span class="tag">Full game</span></div>
+          </li>
+          <li class="map">
+            <video muted loop playsinline preload="none" poster="assets/media/map-safari.jpg" data-src="assets/media/map-safari.mp4" aria-label="Drive-Thru safari park gameplay"></video>
+            <div class="map-text"><h3>Drive-Thru</h3><p>A safari park with tour buses, paddocks and a gift shop. Fangs, fees, fauna.</p><span class="tag">Full game</span></div>
+          </li>
+          <li class="map">
+            <video muted loop playsinline preload="none" poster="assets/media/map-frozen.jpg" data-src="assets/media/map-frozen.mp4" aria-label="Frozen Lake gameplay"></video>
+            <div class="map-text"><h3>Frozen Lake</h3><p>No grip, snowbanks, fishing shacks and a pass road that ends on the ice.</p><span class="tag">Full game</span></div>
+          </li>
+          <li class="map">
+            <video muted loop playsinline preload="none" poster="assets/media/map-site.jpg" data-src="assets/media/map-site.mp4" aria-label="Snagging List construction site gameplay"></video>
+            <div class="map-text"><h3>Snagging List</h3><p>A building site of mud pits, scaffolding and walls nobody finished.</p><span class="tag">Full game</span></div>
+          </li>
+          <li class="map">
+            <video muted loop playsinline preload="none" poster="assets/media/map-timber.jpg" data-src="assets/media/map-timber.mp4" aria-label="Timberline gameplay"></video>
+            <div class="map-text"><h3>Timberline</h3><p>Logging roads, a level crossing and the Timberline Express. Timber, tracks, total loss.</p><span class="tag">Full game</span></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CARS: the demo's own forecourt, two in colour and the rest blacked out -->
+    <section class="section section-cars" id="cars" aria-labelledby="cars-title">
+      <div class="wrap cars-grid">
+        <div>
+          <h2 id="cars-title" class="h2">23 cars, none of them insured</h2>
+          <p class="lede">Your winnings buy the next car: a taxi that runs the meter, an ice cream van, a hearse, a golden limo, a bullion truck. Each one handles, weighs and breaks differently.</p>
+          <p>Fit them out in the workshop with armour, nitro, aftertouch thrusters and a glovebox of toys: a plow, a magnet, an oil slick, C4, an auto gun.</p>
+        </div>
+        <figure class="cars-shot">
+          <img src="assets/media/shot-garage.jpg" alt="The garage: The Beater on its plinth, the workshop upgrades on the left and the glovebox toys on the right" loading="lazy" width="1600" height="900">
+        </figure>
+      </div>
+      <div class="wrap">
+        <ul class="forecourt" aria-label="The roster">
+          <li class="car car-open"><img src="assets/cars/roster_beater.svg" alt="" loading="lazy"><span>The Beater</span></li>
+          <li class="car car-open"><img src="assets/cars/roster_bubble.svg" alt="" loading="lazy"><span>No Claims Bonus</span></li>
+          <li class="car"><img src="assets/cars/roster_fare.svg" alt="" loading="lazy"><span>Fare Dodger</span></li>
+          <li class="car"><img src="assets/cars/roster_courtesy.svg" alt="" loading="lazy"><span>Courtesy Car</span></li>
+          <li class="car"><img src="assets/cars/roster_gardenleave.svg" alt="" loading="lazy"><span>Garden Leave</span></li>
+          <li class="car"><img src="assets/cars/roster_liability.svg" alt="" loading="lazy"><span>The Liability</span></li>
+          <li class="car"><img src="assets/cars/roster_settlement.svg" alt="" loading="lazy"><span>Early Settlement</span></li>
+          <li class="car"><img src="assets/cars/roster_thirdparty.svg" alt="" loading="lazy"><span>Third Party Only</span></li>
+          <li class="car"><img src="assets/cars/roster_icecream.svg" alt="" loading="lazy"><span>Ice Scream Van</span></li>
+          <li class="car"><img src="assets/cars/roster_uninsured.svg" alt="" loading="lazy"><span>The Uninsured</span></li>
+          <li class="car"><img src="assets/cars/roster_excess.svg" alt="" loading="lazy"><span>The Excess</span></li>
+          <li class="car"><img src="assets/cars/roster_overtaker.svg" alt="" loading="lazy"><span>The Overtaker</span></li>
+          <li class="car"><img src="assets/cars/roster_retirement.svg" alt="" loading="lazy"><span>Early Retirement</span></li>
+          <li class="car"><img src="assets/cars/roster_parachute.svg" alt="" loading="lazy"><span>Golden Parachute</span></li>
+          <li class="car"><img src="assets/cars/roster_flatrate.svg" alt="" loading="lazy"><span>Flat Rate</span></li>
+          <li class="car"><img src="assets/cars/roster_underwriter.svg" alt="" loading="lazy"><span>The Underwriter</span></li>
+          <li class="car"><img src="assets/cars/roster_litigator.svg" alt="" loading="lazy"><span>The Litigator</span></li>
+          <li class="car"><img src="assets/cars/roster_cashsettle.svg" alt="" loading="lazy"><span>Cash Settlement</span></li>
+          <li class="car"><img src="assets/cars/roster_chaser.svg" alt="" loading="lazy"><span>Ambulance Chaser</span></li>
+          <li class="car"><img src="assets/cars/roster_transit.svg" alt="" loading="lazy"><span>Goods in Transit</span></li>
+        </ul>
+        <p class="small forecourt-note">In colour: the two cars in the demo. The rest are waiting in the full game.</p>
+      </div>
+    </section>
+
+    <!-- TRAILER -->
+    <section class="section" id="trailer" aria-labelledby="trailer-title">
+      <div class="wrap wrap-narrow">
+        <h2 id="trailer-title" class="h2">Trailer</h2>
+        <div class="trailer">
+          <video controls playsinline preload="none" poster="assets/trailer_poster.jpg">
+            <source src="assets/videos/carnage_trailer.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap wrap-narrow">
+        <h2 id="faq-title" class="h2">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>What is in the free demo?</summary>
+            <p>Downtown and The Coast, fully playable in Classic mode, with The Beater and No Claims Bonus to buy and upgrade as far as you like. The other five maps, 21 cars and three modes are on the shelf so you can see them, but they are only in the full game.</p>
+          </details>
+          <details>
+            <summary>Does it work on my phone?</summary>
+            <p>Yes. The demo runs in any modern mobile browser with on-screen touch controls. Turn your phone sideways for the best view.</p>
+          </details>
+          <details>
+            <summary>Can I use a controller?</summary>
+            <p>Yes. Xbox and PlayStation pads work in the browser and in the download, with analogue steering and throttle. Keyboard and mouse work everywhere too.</p>
+          </details>
+          <details>
+            <summary>Where is the full game?</summary>
+            <p>CARNAGE is coming to Steam for Windows. <a href="https://store.steampowered.com/app/5117390/CARNAGE/" target="_blank" rel="noopener">Wishlist it on Steam</a> to hear the day it launches.</p>
+          </details>
+          <details>
+            <summary>Who makes CARNAGE?</summary>
+            <p>Alltar Systems, an independent studio in Ireland making arcade games in the spirit of the late 90s and early 2000s. There is more on the <a href="about.html">About page</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-end" aria-labelledby="end-title">
+      <div class="wrap end">
+        <h2 id="end-title" class="h2">Your claim is ready to file</h2>
+        <div class="actions">
+          <a class="btn btn-sodium btn-lg" href="carnage/">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>
+            Play the free demo
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://store.steampowered.com/app/5117390/CARNAGE/" target="_blank" rel="noopener">Wishlist on Steam</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <div class="footer-brand">
-        <div class="brand-logo">
-          <span class="logo-studio">ALLTAR</span><span class="logo-systems">SYSTEMS</span>
-        </div>
-        <p class="footer-tagline">Independent game development and arcade physics simulation.</p>
-        <p class="footer-legal">© 2026 Alltar Systems. CARNAGE is a registered trademark.</p>
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="wordmark" href="./">Alltar <span>Systems</span></a>
+        <p class="small">Independent arcade games. © 2026 Alltar Systems.</p>
       </div>
-
-      <div class="footer-links">
-        <h4>Navigation</h4>
-        <a href="#trailer">Official Trailer</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#districts">6 Maps</a>
-        <a href="#garage">The Fleet</a>
-        <a href="#demo">Playable Demo</a>
-        <a href="about.html">About Studio</a>
-        <a href="presskit.html">Press Kit</a>
-      </div>
-
-      <div class="footer-contact">
-        <h4>Contact & Support</h4>
+      <nav aria-label="Footer">
+        <a href="carnage/">Play the demo</a>
+        <a href="https://store.steampowered.com/app/5117390/CARNAGE/" target="_blank" rel="noopener">Steam</a>
+        <a href="https://alltarsystems.itch.io/carnage-playable-demo" target="_blank" rel="noopener">itch.io</a>
+        <a href="about.html">About</a>
+        <a href="presskit.html">Press kit</a>
+      </nav>
+      <div class="small">
         <p>Support: <a href="mailto:support@alltarsystems.com">support@alltarsystems.com</a></p>
-        <p>Press & Business: <a href="mailto:contact@alltarsystems.com">contact@alltarsystems.com</a></p>
-        <p class="status-indicator"><span class="status-dot"></span> Steam Store Page In Review</p>
+        <p>Press and business: <a href="mailto:contact@alltarsystems.com">contact@alltarsystems.com</a></p>
       </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="home.js" defer></script>
 </body>
 </html>
